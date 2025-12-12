@@ -2,6 +2,7 @@ const express = require("express");
 const cors = require("cors");
 const axios = require("axios");
 const { createClient } = require("@libsql/client");
+const { PrismaLibSql } = require("@prisma/adapter-libsql");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 require("dotenv").config();
@@ -22,8 +23,25 @@ console.log("DEBUG: DATABASE_URL set to:", process.env.DATABASE_URL);
 // Move Prisma imports AFTER formatting env vars
 const { PrismaClient } = require("@prisma/client");
 
-const prisma = new PrismaClient();
-console.log("DEBUG: Prisma Client initialized (Native SQLite)");
+console.log("DEBUG: Initializing LibSQL client with URL:", dbUrl);
+const libsql = createClient({
+  url: dbUrl, // Use local variable directly
+  authToken: process.env.TURSO_AUTH_TOKEN
+    ? process.env.TURSO_AUTH_TOKEN
+    : undefined,
+});
+
+// Workaround: Prisma Adapter (v7) seems to require .url property which is undefined on this client
+Object.defineProperty(libsql, "url", {
+  value: dbUrl,
+  writable: true,
+});
+
+const adapter = new PrismaLibSql(libsql);
+console.log("DEBUG: Adapter created.");
+
+const prisma = new PrismaClient({ adapter });
+console.log("DEBUG: Prisma Client initialized (LibSQL Adapter)");
 
 app.use(cors());
 app.use(express.json());

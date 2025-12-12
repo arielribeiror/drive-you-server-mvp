@@ -7,9 +7,9 @@
     "start": "node index.js"
   },
   "dependencies": {
-    "@libsql/client": "^0.14.0",
-    "@prisma/adapter-libsql": "^5.22.0",
-    "@prisma/client": "^5.22.0",
+    "@libsql/client": "^0.15.15",
+    "@prisma/adapter-libsql": "^7.1.0",
+    "@prisma/client": "^7.1.0",
     "apple-signin-auth": "^2.0.0",
     "axios": "^1.7.7",
     "bcryptjs": "^2.4.3",
@@ -20,6 +20,6 @@
     "jsonwebtoken": "^9.0.2"
   },
   "devDependencies": {
-    "prisma": "^5.22.0"
+    "prisma": "^7.1.0"
   }
 }
